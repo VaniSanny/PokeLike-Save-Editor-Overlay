@@ -1,6 +1,6 @@
 # 🛠️ PokéLike Save Editor Overlay
 
-Eine übersichtliche Chrome Extension, die ein interaktives In-Game-Overlay bereitstellt. Sie ermöglicht es, Spielstände (`poke_current_run`) und Währungen (`poke_pokedollars`) im `localStorage` des PokéLike-Roguelikes direkt über eine grafische Oberfläche im Browser zu bearbeiten.
+Eine übersichtliche Chrome Extension, die ein interaktives In-Game-Overlay bereitstellt. Sie ermöglicht es, Spielstände, Einstellungen, Pokédex und Währungen im `localStorage` des PokéLike-Roguelikes direkt über eine strukturierte grafische Oberfläche im Browser zu bearbeiten.
 
 ![Poke Save Editor Overlay Screenshot](preview.png)
 
@@ -9,12 +9,16 @@ Eine übersichtliche Chrome Extension, die ein interaktives In-Game-Overlay bere
 ## ✨ Features
 
 * 🔄 **On-Demand Overlay:** Ein- und Ausblenden des Editors über das Extension-Icon in der Chrome-Leiste.
-* 🎛️ **Team-Slot-Wahl:** Schnelles Umschalten zwischen allen Pokémon deines aktuellen Teams.
-* 🧬 **Spezies-Wechsel:** Tausche Pokémon gegen beliebige Spezies der Generationen 1 und 2 aus. Typen und Sprites werden automatisch über die PokéAPI nachgeladen.
-* 📈 **Stat-Editor:** Editiere Level, aktuelle HP, maximale HP, ATK, DEF, Speed, Special und Sp.Def deines Teams.
-* ⚡ **Max-All Option:** Setzt alle Kampf-Stats des gewählten Pokémon mit einem Klick auf das Maximum (255) und die HP auf 9999.
-* 💰 **Geld-Editor:** Passe dein Pokédollar-Guthaben direkt an.
-* 💾 **Smart Reload:** Direkter Reload-Button im Panel, um das Spiel neu zu laden und den geänderten Save im `localStorage` sofort zu aktivieren.
+* 🛡️ **Automatische Anti-Erkennung (`poke_save_dirty`):**
+  * Der `localStorage`-Schlüssel `poke_save_dirty` wird beim Öffnen des Panels sowie nach jedem Speichervorgang in jedem Tab automatisch auf `0` erzwungen.
+  * Zusätzlich läuft ein 500ms-Hintergrund-Intervall, um zu verhindern, dass das Spiel den Save-State während der Bearbeitung als manipuliert markiert.
+* 🎛️ **Strukturiertes 6-Tab-Interface:**
+  * **Team:** Editieren von Level, aktuellen/maximalen HP, Kampf-Stats und Pokémon-Spezies (Gen 1+2). Inklusive automatischer Typenabfrage via PokéAPI.
+  * **Wirtschaft:** Anpassung von Pokédollar, Gesamtausgaben und den verdienten Orden (Badges).
+  * **Fortschritt:** Editieren von Win-Streak, Elite-Siegen, Ruhmeshallen-Index, Nuzlocke-Historie, Trainer-Skin, Achievements und genutzten Starter-Pokémon.
+  * **Dex:** Fülle oder resette den Pokédex sowie den Shiny-Pokédex mit einem Klick.
+  * **Settings:** Dynamische UI-Generierung aus dem `poke_settings`-Objekt des Spiels (Checkboxen für Booleans, Eingabefelder für Zahlen und Texte).
+  * **Raw:** Catch-All JSON-Editor für sämtliche `localStorage`-Schlüssel des Spiels (z. B. `poke_hall_of_fame`, `poke_endless_state`).
 
 ---
 
@@ -35,11 +39,10 @@ Da diese Extension privat genutzt wird, kann sie über den Chrome-Entwicklermodu
 
 1. Starte das Spiel **PokéLike** (auf `https://pokelike.xyz/`).
 2. Klicke auf das **Poke Save Editor**-Icon in deiner Chrome-Leiste, um das Overlay einzublenden.
-3. Wähle das gewünschte Pokémon im Dropdown aus.
-4. Nimm deine Änderungen an den Werten vor und klicke auf **„Stats übernehmen“** oder **„Spezies übernehmen“**.
-5. Trage dein gewünschtes Guthaben ein und klicke auf **„Geld übernehmen“**.
-6. Klicke auf **💾 Reload** im Panel, um das Spiel neu zu laden, damit es den geänderten Speicherstand übernimmt.
-7. Klicke erneut auf das Extension-Icon, um das Panel wieder auszublenden.
+3. Wähle den gewünschten Tab aus (Team, Wirtschaft, Fortschritt, Dex, Settings, Raw).
+4. Nimm deine Änderungen an den Werten vor und klicke auf **„...übernehmen“** bzw. **„Speichern“** unter dem jeweiligen Feld.
+5. Klicke auf **💾 Reload** im Panel, um das Spiel neu zu laden, damit es den geänderten Speicherstand übernimmt.
+6. Klicke erneut auf das Extension-Icon, um das Panel wieder auszublenden (das Anti-Erkennungs-Intervall stoppt dann automatisch).
 
 ---
 
@@ -55,4 +58,5 @@ Die Erweiterung wurde mit Fokus auf minimalen Berechtigungen entworfen:
 ## ⚠️ Wichtige Hinweise
 
 * **Stat-Berechnung:** Wenn nach einem Reload Werte wie die maximalen HP wieder auf den Standard zurückspringen, berechnet das Spiel diese vermutlich bei Spielaktionen neu aus den Basis-Werten (`baseStats`) und dem Level. Erhöhe in diesem Fall die Basis-Werte im Editor und das Level des Pokémon.
-* **Backup:** Es wird empfohlen, vor größeren Änderungen ein Backup deines `localStorage` zu exportieren (über die Browsereinstellungen oder die In-Game-Settings), falls ein unvollständiger Spielstand gespeichert wird.
+* **Raw-Tab Speicherung:** Der Raw-Tab speichert komplexe Objekte und Arrays als valides JSON zurück, während einfache Zahlen- oder Textwerte nativ als Klartext geschrieben werden.
+* **Backup:** Es wird empfohlen, vor größeren Änderungen ein Backup deines `localStorage` zu exportieren, falls ein unvollständiger Spielstand gespeichert wird.
