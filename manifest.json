@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Poke Save Editor",
+  "version": "1.0",
+  "description": "Overlay-Panel zum Bearbeiten von poke_current_run / poke_pokedollars im localStorage. Klick auf das Icon zum Ein-/Ausblenden.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Poke Save Editor"
+  },
+  "permissions": ["activeTab", "scripting"]
+}
