@@ -2,6 +2,8 @@
 
 Eine übersichtliche Chrome Extension, die ein interaktives In-Game-Overlay bereitstellt. Sie ermöglicht es, Spielstände (`poke_current_run`) und Währungen (`poke_pokedollars`) im `localStorage` des PokéLike-Roguelikes direkt über eine grafische Oberfläche im Browser zu bearbeiten.
 
+![Poke Save Editor Overlay Screenshot](preview.png)
+
 ---
 
 ## ✨ Features
